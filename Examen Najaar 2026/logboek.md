@@ -134,3 +134,59 @@ De AI legde uit hoe een functie werkt aan de hand van een fabrieksmachine: param
 
 **Antwoord van de AI:**  
 De AI raadde aan om de logica voor kopen en verkopen eerst gewoon los uit te werken zonder `def` en `return`, en pas helemaal op het einde een functie rond de werkende code te zetten. Daarnaast wees de AI op twee kleine aandachtspunten in mijn eerste regel: het resultaat van `input()` moet worden opgeslagen in een variabele (zoals `naam = input(...)`), en de inspringing (tabs) moet op één lijn staan. De AI gaf vervolgens een kort stappenplan om eerst enkel het kopen van aandelen uit te werken.
+
+### Prompt 16 (27 november 2026)
+**Mijn prompt:**  
+*"Hoe kan ik een 'is niet gelijk aan' doen en kan ik in een functie zo 'if dit EN dat' dan?"*
+
+**Antwoord van de AI:**  
+De AI legde de bijbehorende vergelijkings- en logische operatoren uit: in Python schrijf je "is niet gelijk aan" als `!=` (of `not in` bij een dictionary/lijst) en "EN" als `and` (bijvoorbeeld `if actie == "kopen" and totaalprijs <= cash:`).
+
+### Prompt 17 (30 november 2026)
+**Mijn prompt:**  
+*"Dit is waar ik nu zit: [mijn code voor `def verhandel_aandelen` met controle op `actie` via `!=` en `and`, en controle op `gekozen_aandeel` via `not in`]."*
+
+**Antwoord van de AI:**  
+De AI gaf positieve feedback op het gebruik van de functieopbouw, docstring, `.lower()`, `!=` met `and` en `not in`, en het gebruik van `return cash` om de functie vroegtijdig af te breken bij foutieve invoer. Daarna gaf de AI de vervolgstappen in mensentaal voor het tweede deel van de functie: het aantal stuks opvragen (en controleren dat dit groter is dan 0), de laatste slotkoers ophalen en via `if`/`else` de berekening voor kopen (inclusief transactiekost optellen) en verkopen (inclusief transactiekost aftrekken) uitwerken, afgesloten met `return cash`.
+
+### Prompt 18 (30 november 2026)
+**Mijn prompt:**  
+*"Dit is wat ik heb voor puntje 1, verbeter indien nodig: [mijn code voor invoercontrole met `.isdigit()`, `int()` en `aantal_stuks <= 0`]."*
+
+**Antwoord van de AI:**  
+De AI gaf aan dat de invoercontrole met `.isdigit()` sterk is omdat deze zowel niet-numerieke invoer als negatieve getallen afvangt zonder dat `int()` een foutmelding geeft. Enkel bij de controle `if aantal_stuks <= 0:` ontbrak nog een `return cash` om de functie bij invoer `0` ook daadwerkelijk te stoppen.
+
+### Prompt 19 (30 november 2026)
+**Mijn prompt:**  
+*"Oké top ik heb dat gedaan, bedankt voor de tip! Dit is wat ik heb voor situatie A: kopen. Verbeter weer indien nodig, of als ik een voorwaarde vergeten ben: [mijn code voor `if actie == "kopen":` inclusief transactiekost en saldo-controle]."*
+
+**Antwoord van de AI:**  
+De AI bevestigde dat de logica, de berekening van `totale_kost` (inclusief `transactiekost`), de controle `totale_kost <= cash` en het bijwerken van zowel `cash` als het aantal aandelen in de dictionary helemaal kloppen (en wees alleen op een kleine spelfout: "slecht" -> "slechts"). Daarna gaf de AI hints voor Situatie B (verkopen): controleren op voldoende aandelenbezit, de transactiekost aftrekken van de verkoopopbrengst en de functie afsluiten met `return cash`.
+
+### Prompt 20 (30 november 2026)
+**Mijn prompt:**  
+*"Dit is wat ik nu heb maar het werkt niet, zoek de fout en geef me dan de juiste code: [mijn volledige functie `def verhandel_aandelen` voor kopen en verkopen]."*
+
+**Antwoord van de AI:**  
+De AI gaf aan dat de functie zelf inhoudelijk en qua syntax volledig klopt (inclusief een mooie extra controle op een negatieve netto-opbrengst bij verkoop). De enige reden dat er niets gebeurde bij het uitvoeren, was dat de functie nog niet werd aangeroepen onderaan het script. Door helemaal links uitgelijnd `cash = verhandel_aandelen(aandelen, cash, transactiekost)` toe te voegen, wordt de functie uitgevoerd en wordt het nieuwe `cash`-saldo netjes bewaard.
+
+### Prompt 21 (30 november 2026)
+**Mijn prompt:**  
+*"Oké, mijn code werkt op zich wel maar ik wil dat als ik bijvoorbeeld een foute invoer heb, die dan opnieuw vraagt wat ik wil invoeren."*
+
+**Antwoord van de AI:**  
+De AI legde uit hoe je per invoervraag een `while True:`-lus combineert met `break` in plaats van de functie vroegtijdig af te breken met `return cash`. Zolang de invoer ongeldig is, geeft het `else:`-blok een foutmelding en herhaalt de lus de vraag; zodra de invoer geldig is, stapt `break` uit de lus naar de volgende stap.
+
+### Prompt 22 (30 november 2026)
+**Mijn prompt:**  
+*"Dit is dus wat ik nu heb maar nu doet die echt heel dom want zelfs als ik een juiste invoer heb dan zegt die dat die ongeldig is. Zoek de fout voor mij: [code met `while True:` rond de volledige `def verhandel_aandelen` en `return cash` bij foutieve invoer]."*
+
+**Antwoord van de AI:**  
+De AI wees erop dat `while True:` helemaal boven de functiedefinitie (`def`) was geplaatst, waardoor de volledige functie oneindig opnieuw werd uitgevoerd—ook na een geslaagde transactie—en dat binnenin nog steeds `return cash` stond bij foutieve invoer. De AI legde uit hoe ik `def` weer links uitlijn en in plaats daarvan drie aparte, kleine `while True:`-lussen met `break` (zonder tussentijdse `return`) rond de drie losse invoercontroles binnen de functie plaats.
+
+### Prompt 23 (30 november 2026)
+**Mijn prompt:**  
+*"Nu werken geen één van mijn prints nog, kijk waar de fout zit. Enkel input werkt nu maar dat is niet de bedoeling: [volledige code voor Basis 1 tot en met Basis 4 met de `while True`-lussen binnen `def verhandel_aandelen`]."*
+
+**Antwoord van de AI:**  
+De AI controleerde de volledige code en bevestigde dat er geen fout in zit: Python voert eerst de berekeningen van Basis 1, 2 en 3 uit en stopt daarna bij de `input()` van Basis 4, waardoor de eerdere prints in het terminalvenster naar boven zijn weggescrolld. Zodra deze onderdelen straks in een hoofdmenu met keuzes worden gezet, verschijnt elke uitvoer apart op het scherm. Daarnaast wees de AI nog op een ontbrekende spatie in de opmaak van het beste/slechtste aandeel bij Basis 2.

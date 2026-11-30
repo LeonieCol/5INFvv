@@ -94,23 +94,87 @@ for naam in aandelen:
     percentage = (waarde_aandeel / totale_waarde) * 100
     print(f"- {naam}: {percentage:.2f}% van de totale waarde")
 
-# 4. Aandel kopen of verkopen aan de laatste koers, met transactiekost;
-# je kan niet meer kopen dan je chash toelaat en niet meer verkopen dan je bezit. 
+# 4. Aandelen kopen of verkopen aan de laatste koers, met transactiekost;
+# je kan niet meer kopen dan je cash toelaat en niet meer verkopen dan je bezit. 
 
 # Deze functie regelt het kopen en het verkopen van aandelen en geeft het nieuwe cashsaldo terug.
+
 def verhandel_aandelen(aandelen, cash, transactiekost):
     """Laat de gebruiker aandelen kopen of verkopen aan de laatste slotkoers en geeft het bijgewerkte cashsaldo terug."""
 
-    # We vragen of de gebruiker wil kopen of verkpoen
-    actie = input("Wil je aandelen kopen of verkopen? (typ hier 'kopen' of 'verkopen'): ").lower()
+    # We vragen of de gebruiker wil kopen of verkopen
+    while True:
+        actie = input("Wil je aandelen kopen of verkopen? (typ hier 'kopen' of 'verkopen'): ").lower()
 
-    # Eerst controlern of de invoer wel geldig
-    if actie != 'kopen' and actie != 'verkopen':
-        print("Ongeldige keuze. Kies 'kopen' of 'verkopen': ")
-        return cash # We stoppen de functie en geven het ongewijzigde cashsaldo terug
+        # Eerst controleren of de invoer wel geldig is
+        if actie != 'kopen' and actie != 'verkopen':
+            print("Ongeldige keuze. Kies 'kopen' of 'verkopen'.")
+            continue
+        break
 
-    # We vragen om welk aandeel het gaat en controleren of het bestaat in de dictionary
-    gekozen_aandeel = input("Welk aandeel wil je verhandelen? (TechNova, GreenPower, FoodCorp): ")
-    if gekozen_aandeel not in aandelen: 
-        print("Four: dit aandeel bestaat niet in je portefeuille.")
-        return cash
+    # We vragen om welk aandeel het gaat en zoeken het op in de dictionary (ongeacht hoofdletters)
+    while True:
+        invoer_aandeel = input("Welk aandeel wil je verhandelen? (TechNova, GreenPower, FoodCorp): ")
+        gekozen_aandeel = ""
+
+        for naam in aandelen:
+            if naam.lower() == invoer_aandeel.lower():
+                gekozen_aandeel = naam  # De exacte naam uit de dictionary bewaren
+
+        if gekozen_aandeel == "":
+            print("Fout: dit aandeel bestaat niet in je portefeuille.")
+            continue
+        break
+
+    # Invoercontrole voor het aantal stuks: mag geen tekst zijn en moet groter dan 0 zijn
+    while True:
+        aantal_tekst = input("Hoeveel stuks wil je verhandelen?: ")
+        if not aantal_tekst.isdigit():
+            print("Fout: je moet een geldig positief geheel getal ingeven.")
+            continue
+
+        aantal_stuks = int(aantal_tekst)
+        if aantal_stuks <= 0:
+            print("Fout: het aantal stuks moet groter zijn dan 0.")
+            continue
+        break
+
+    # De meest recente koers van het gekozen aandeel ophalen (index -1)
+    laatste_koers = aandelen[gekozen_aandeel]["koersen"][-1]
+
+    # Situatie A: Aandelen KOPEN
+    if actie == "kopen":
+        totale_kost = (aantal_stuks * laatste_koers) + transactiekost
+
+        # Controleren of er genoeg cash is voor de aankoop én de transactiekost
+        if totale_kost <= cash:
+            cash = cash - totale_kost
+            aandelen[gekozen_aandeel]["aantal"] = aandelen[gekozen_aandeel]["aantal"] + aantal_stuks
+            print(f"Aankoop geslaagd! Je kocht {aantal_stuks} stuks {gekozen_aandeel} voor €{totale_kost:.2f} (incl. €{transactiekost:.2f} transactiekost).")
+            print(f"Nieuw cashsaldo: €{cash:.2f}")
+        else: 
+            print(f"Onvoldoende cash! Deze aankoop kost €{totale_kost:.2f}, maar je hebt slechts €{cash:.2f}.")
+
+    # Situatie B: Aandelen VERKOPEN
+    elif actie == "verkopen":
+        huidig_bezit = aandelen[gekozen_aandeel]["aantal"]
+
+        # Controleren of de gebruiker wel genoeg stuks bezit
+        if aantal_stuks <= huidig_bezit:
+            opbrengst = (aantal_stuks * laatste_koers) - transactiekost
+
+            # Extra veiligheid: voorkomen dat je verkoopt als de opbrengst lager is dan de transactiekost
+            if opbrengst < 0:
+                print(f"Verkoop geannuleerd: de opbrengst is kleiner dan de transactiekost van €{transactiekost:.2f}.")
+            else: 
+                cash = cash + opbrengst
+                aandelen[gekozen_aandeel]["aantal"] = huidig_bezit - aantal_stuks
+                print(f"Verkoop geslaagd! Je verkocht {aantal_stuks} stuks {gekozen_aandeel} voor €{opbrengst:.2f} (na aftrek van €{transactiekost:.2f} transactiekost).")
+                print(f"Nieuw cashsaldo: €{cash:.2f}")
+        else:
+            print(f"Onvoldoende aandelen! Je wilt {aantal_stuks} stuks verkopen, maar je bezit maar {huidig_bezit} stuks {gekozen_aandeel}.")
+
+    # Het bijgewerkte cashsaldo teruggeven aan het hoofdprogramma
+    return cash
+
+cash = verhandel_aandelen(aandelen, cash, transactiekost)
