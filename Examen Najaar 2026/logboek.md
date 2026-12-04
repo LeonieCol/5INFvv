@@ -190,3 +190,12 @@ De AI wees erop dat `while True:` helemaal boven de functiedefinitie (`def`) was
 
 **Antwoord van de AI:**  
 De AI controleerde de volledige code en bevestigde dat er geen fout in zit: Python voert eerst de berekeningen van Basis 1, 2 en 3 uit en stopt daarna bij de `input()` van Basis 4, waardoor de eerdere prints in het terminalvenster naar boven zijn weggescrolld. Zodra deze onderdelen straks in een hoofdmenu met keuzes worden gezet, verschijnt elke uitvoer apart op het scherm. Daarnaast wees de AI nog op een ontbrekende spatie in de opmaak van het beste/slechtste aandeel bij Basis 2.
+
+## Logboek – 4 december 2026
+
+### Prompt 24 (4 december 2026)
+**Mijn prompt:**  
+*"Oké, mijn code doet dus niet meer wat die moet doen en het probleem zit bij puntje 4. Op dit moment wordt de rest van mijn code niet meer geprint en het komt omdat ik van heel puntje 4 een functie heb gemaakt in plaats van ieder onderdeel apart. Kan je dit voor me fixen? [volledige code voor Basis 1 t.e.m. 4]."*
+
+**Antwoord van de AI:**  
+De AI legde uit dat het probleem niet wordt veroorzaakt door de functie bij punt 4, maar doordat alle vier de onderdelen nog zonder hoofdmenu achter elkaar worden uitgevoerd, waardoor de eerdere prints wegschuiven zodra de `input()` van punt 4 start. Om de code overzichtelijk te maken en te voldoen aan de examenvereisten rond modulariteit, stelde de AI voor om nu ook van Basis 1, 2 en 3 aparte functies (met docstring en parameters) te maken, en deze daarna onderaan aan te sturen via een keuzemenu.

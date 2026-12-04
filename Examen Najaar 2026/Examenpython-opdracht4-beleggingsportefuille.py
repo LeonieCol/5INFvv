@@ -1,4 +1,6 @@
-# Startgegevens klaarzetten
+# =============================
+# 1. Startgegevens klaarzetten: 
+# =============================
 aandelen = {
     "TechNova":   {"aantal": 10, "koersen": [52.10, 53.40, 51.80, 54.90, 56.20, 55.70]},
     "GreenPower": {"aantal": 25, "koersen": [18.30, 18.10, 17.60, 17.90, 17.20, 16.80]},
@@ -7,101 +9,106 @@ aandelen = {
 cash = 500.0
 transactiekost = 2.50
 
-# 1. Per aandeel de gemiddelde, hoogste en laagste koers tonen: 
+# ================================
+# 2. FUNCTIES (ONDERDELEN 1T/M 4)
+# ================================
 
-# We doorlopen de dictionary met een for-lus, zodat we geen aparte variabelen per aandeel hoeven te maken. 
-for naam in aandelen: #Voorbeeld ronde 1: naam = "TechNova"
-    koersen = aandelen[naam]["koersen"]  # Haalt de lijst[52.10, 53.40, 51.80, 54.90, 56.20, 55.70].
 
-    # Startwaarden klaarzetten voor dit aandeel: we starten bij de eerste koers (index 0) om mee te kunnen vergelijken
-    totaal = 0
-    hoogste = koersen[0] 
-    laagste = koersen[0]
+# 1. Deze functie berekent en toont per aandeel de gemiddelde, hoogste en laagste koers.
+def toon_statistieken(aandelen):
+    """Toont voor elk aandeel in de dictionary de gemiddelde, hoogste en laagste koers."""
+    # We doorlopen de dictionary met een for-lus, zodat we geen aparte variabelen per aandeel hoeven te maken.
+    for naam in aandelen:  # Voorbeeld ronde 1: naam = "TechNova"
+        koersen = aandelen[naam]["koersen"]  # Haalt de lijst [52.10, 53.40, 51.80, 54.90, 56.20, 55.70] op.
 
-    # Elk getal in de lijst 'koersen' één voor één bekijken
-    for koers in koersen: 
-        totaal = totaal + koers      # Alle koersen optellen voor het gemiddelde
-        if koers > hoogste:          # Is deze koers hoger dan het huidige record? 
-            hoogste = koers 
-        if koers < laagste:          # Is deze koers lager dan het huidige laagsterecord?
-            laagste = koers
+        # Startwaarden klaarzetten voor dit aandeel: we starten bij de eerste koers (index 0) om mee te kunnen vergelijken
+        totaal = 0
+        hoogste = koersen[0]
+        laagste = koersen[0]
 
-    gemiddelde = totaal / len(koersen)
+        # Elk getal in de lijst 'koersen' één voor één bekijken
+        for koers in koersen:
+            totaal = totaal + koers      # Alle koersen optellen voor het gemiddelde
+            if koers > hoogste:          # Is deze koers hoger dan het huidige record?
+                hoogste = koers
+            if koers < laagste:          # Is deze koers lager dan het huidige laagsterecord?
+                laagste = koers
 
-    # Resultaat tonen met 2 decimalen (verplichte bouwsteen: f-string)
-    print(f"{naam}: gemiddelde = {gemiddelde:.2f}, hoogste = {hoogste:.2f}, laagste = {laagste:.2f}")
-   
+        gemiddelde = totaal / len(koersen)
 
-# 2. Het rendement in % tussen de eerste en de laatste dag berekenen, en het beste en slechtste aandeel tonen. 
+        # Resultaat tonen met 2 decimalen (verplichte bouwsteen: f-string)
+        print(f"{naam}: gemiddelde = {gemiddelde:.2f}, hoogste = {hoogste:.2f}, laagste = {laagste:.2f}")
 
-# Startwaarden klaarzetten om het beste en slechtste aandeel te onthouden.
-# We kiezen extreme startgetallen (-999999 en 999999), zodat zelfs als alle aandelen verlies maekn (negatief %), het eerste aandeel toch wint. 
-beste_aandeel = ""
-beste_rendement = -999999
-slechtste_aandeel = ""
-slechtste_rendement = 999999
 
-# We doorlopen de dictionary een keer per aandeel
-for naam in aandelen: 
-    koersen = aandelen[naam]["koersen"]
+# 2. Deze functie berekent het rendement per aandeel en toont het beste en slechtste aandeel.
+def toon_rendement(aandelen):
+    """Berekent het procentueel rendement tussen de eerste en laatste koers en toont de winnaar en verliezer."""
+    # Startwaarden klaarzetten om het beste en slechtste aandeel te onthouden.
+    # We kiezen extreme startgetallen (-999999 en 999999), zodat zelfs als alle aandelen verlies maken (negatief %), het eerste aandeel toch wint.
+    beste_aandeel = ""
+    beste_rendement = -999999
+    slechtste_aandeel = ""
+    slechtste_rendement = 999999
 
-    # Eerste en allerlaatste koers uit de lijs halen (index 0 = eerste, index -1 = laastste)
-    eerste_dag = koersen[0]
-    laatste_dag = koersen[-1]
+    # We doorlopen de dictionary een keer per aandeel
+    for naam in aandelen:
+        koersen = aandelen[naam]["koersen"]
 
-    # Formule voor procentueel rendement: ((nieuw - oud) / oud) * 100
-    rendement = ((laatste_dag - eerste_dag)/eerste_dag)*100
-    print(f"{naam}: rendement = {rendement:.2f}%")
+        # Eerste en allerlaatste koers uit de lijst halen (index 0 = eerste, index -1 = laatste)
+        eerste_dag = koersen[0]
+        laatste_dag = koersen[-1]
 
-    # Controleren of dit aandeel een hoger rendement heeft dan het huidige beste aandeel
-    if rendement > beste_rendement:
-        beste_rendement = rendement  # Nieuw hoogste percentage opslaan
-        beste_aandeel = naam         # De naam van dit aandeel onthouden
+        # Formule voor procentueel rendement: ((nieuw - oud) / oud) * 100
+        rendement = ((laatste_dag - eerste_dag) / eerste_dag) * 100
+        print(f"{naam}: rendement = {rendement:.2f}%")
 
-    # Controleren of dit aandeel een lager rendement heeft dan het huidige slechtste aandeel
-    if rendement < slechtste_rendement:
-        slechtste_rendement = rendement  # Nieuw laagste percentage opslaan
-        slechtste_aandeel = naam         # De naam van dit aandeel opslaan 
+        # Controleren of dit aandeel een hoger rendement heeft dan het huidige beste aandeel
+        if rendement > beste_rendement:
+            beste_rendement = rendement  # Nieuw hoogste percentage opslaan
+            beste_aandeel = naam         # De naam van dit aandeel onthouden
 
-# Pas NADAT de lus alle aandelen heeft vergeleken (helemaal links uitgelijnd!), tonen we de winnaar en verliezer: 
-print(f"Beste aandeel: {beste_aandeel}{beste_rendement:.2f}%")
-print(f"Slechtste aandeel: {slechtste_aandeel}{slechtste_rendement:.2f}%")
+        # Controleren of dit aandeel een lager rendement heeft dan het huidige slechtste aandeel
+        if rendement < slechtste_rendement:
+            slechtste_rendement = rendement  # Nieuw laagste percentage opslaan
+            slechtste_aandeel = naam         # De naam van dit aandeel opslaan
 
-# 3. De totale waarde van de portefeuille en het aandeel in % van elk aandeel tonen.
+    # Pas NADAT de lus alle aandelen heeft vergeleken, tonen we de winnaar en verliezer:
+    print(f"Beste aandeel: {beste_aandeel} ({beste_rendement:.2f}%)")
+    print(f"Slechtste aandeel: {slechtste_aandeel} ({slechtste_rendement:.2f}%)")
 
-# Deel 1: Totale waarde berekenen (we starten meteen met het cashgeld op onze rekening)
-totale_waarde = cash
 
-# We lopen één keer door alle aandelen in de dictionary
-for naam in aandelen:
-    stuks = aandelen[naam]["aantal"]             # Aantal stuks van dit aandeel (is een gewoon getal, dus geen lus nodig!)
-    laatste_koers = aandelen[naam]["koersen"][-1] # De meest recente koers van dit aandeel
-    
-    # Waarde van dit specifieke aandeel berekenen en optellen bij het totaal
-    waarde_aandeel = stuks * laatste_koers
-    totale_waarde = totale_waarde + waarde_aandeel
+# 3. Deze functie berekent de totale waarde van de portefeuille en de verdeling in procenten.
+def toon_portefeuille_waarde(aandelen, cash):
+    """Berekent de totale waarde van aandelen plus cash en toont het aandeel in % per positie."""
+    # Deel 1: Totale waarde berekenen (we starten meteen met het cashgeld op onze rekening)
+    totale_waarde = cash
 
-# Pas ná de lus is alles opgeteld en printen we de totale waarde (met 2 decimalen)
-print(f"Totale waarde van de portefeuille: €{totale_waarde:.2f}")
+    # We lopen één keer door alle aandelen in de dictionary
+    for naam in aandelen:
+        stuks = aandelen[naam]["aantal"]             # Aantal stuks van dit aandeel (is een gewoon getal, dus geen lus nodig!)
+        laatste_koers = aandelen[naam]["koersen"][-1] # De meest recente koers van dit aandeel
 
-# Deel 2: Nu we het totaal kennen, berekenen we voor elk aandeel hoeveel % dit is van de totale portefeuille
-for naam in aandelen:
-    stuks = aandelen[naam]["aantal"]
-    laatste_koers = aandelen[naam]["koersen"][-1]
-    waarde_aandeel = stuks * laatste_koers
+        # Waarde van dit specifieke aandeel berekenen en optellen bij het totaal
+        waarde_aandeel = stuks * laatste_koers
+        totale_waarde = totale_waarde + waarde_aandeel
 
-    # Formule: (deel / geheel) * 100
-    percentage = (waarde_aandeel / totale_waarde) * 100
-    print(f"- {naam}: {percentage:.2f}% van de totale waarde")
+    # Pas ná de lus is alles opgeteld en printen we de totale waarde (met 2 decimalen)
+    print(f"Totale waarde van de portefeuille: €{totale_waarde:.2f}")
 
-# 4. Aandelen kopen of verkopen aan de laatste koers, met transactiekost;
-# je kan niet meer kopen dan je cash toelaat en niet meer verkopen dan je bezit. 
+    # Deel 2: Nu we het totaal kennen, berekenen we voor elk aandeel hoeveel % dit is van de totale portefeuille
+    for naam in aandelen:
+        stuks = aandelen[naam]["aantal"]
+        laatste_koers = aandelen[naam]["koersen"][-1]
+        waarde_aandeel = stuks * laatste_koers
 
-# Deze functie regelt het kopen en het verkopen van aandelen en geeft het nieuwe cashsaldo terug.
+        # Formule: (deel / geheel) * 100
+        percentage = (waarde_aandeel / totale_waarde) * 100
+        print(f"- {naam}: {percentage:.2f}% van de totale waarde")
 
+
+# 4. Deze functie regelt het kopen en het verkopen van aandelen en geeft het nieuwe cashsaldo terug.
 def verhandel_aandelen(aandelen, cash, transactiekost):
     """Laat de gebruiker aandelen kopen of verkopen aan de laatste slotkoers en geeft het bijgewerkte cashsaldo terug."""
-
     # We vragen of de gebruiker wil kopen of verkopen
     while True:
         actie = input("Wil je aandelen kopen of verkopen? (typ hier 'kopen' of 'verkopen'): ").lower()
@@ -152,7 +159,7 @@ def verhandel_aandelen(aandelen, cash, transactiekost):
             aandelen[gekozen_aandeel]["aantal"] = aandelen[gekozen_aandeel]["aantal"] + aantal_stuks
             print(f"Aankoop geslaagd! Je kocht {aantal_stuks} stuks {gekozen_aandeel} voor €{totale_kost:.2f} (incl. €{transactiekost:.2f} transactiekost).")
             print(f"Nieuw cashsaldo: €{cash:.2f}")
-        else: 
+        else:
             print(f"Onvoldoende cash! Deze aankoop kost €{totale_kost:.2f}, maar je hebt slechts €{cash:.2f}.")
 
     # Situatie B: Aandelen VERKOPEN
@@ -166,7 +173,7 @@ def verhandel_aandelen(aandelen, cash, transactiekost):
             # Extra veiligheid: voorkomen dat je verkoopt als de opbrengst lager is dan de transactiekost
             if opbrengst < 0:
                 print(f"Verkoop geannuleerd: de opbrengst is kleiner dan de transactiekost van €{transactiekost:.2f}.")
-            else: 
+            else:
                 cash = cash + opbrengst
                 aandelen[gekozen_aandeel]["aantal"] = huidig_bezit - aantal_stuks
                 print(f"Verkoop geslaagd! Je verkocht {aantal_stuks} stuks {gekozen_aandeel} voor €{opbrengst:.2f} (na aftrek van €{transactiekost:.2f} transactiekost).")
@@ -177,4 +184,31 @@ def verhandel_aandelen(aandelen, cash, transactiekost):
     # Het bijgewerkte cashsaldo teruggeven aan het hoofdprogramma
     return cash
 
-cash = verhandel_aandelen(aandelen, cash, transactiekost)
+
+# ==========================================
+# 3. HOOFDMENU (WHILE-LUS)
+# ==========================================
+while True:
+    print("\n--- BELEGGINGSPORTEFEUILLE MENU ---")
+    print("1. Gemiddelde, hoogste en laagste koers per aandeel tonen")
+    print("2. Rendement (%) en beste/slechtste aandeel tonen")
+    print("3. Totale waarde van de portefeuille en verdeling (%) tonen")
+    print("4. Aandelen kopen of verkopen")
+    print("0. Stoppen")
+
+    keuze = input("Maak je keuze (0-4): ")
+    print()  # Lege regel voor een overzichtelijke uitvoer
+
+    if keuze == "1":
+        toon_statistieken(aandelen)
+    elif keuze == "2":
+        toon_rendement(aandelen)
+    elif keuze == "3":
+        toon_portefeuille_waarde(aandelen, cash)
+    elif keuze == "4":
+        cash = verhandel_aandelen(aandelen, cash, transactiekost)
+    elif keuze == "0":
+        print("Programma afgesloten. Tot ziens!")
+        break
+    else:
+        print("Ongeldige keuze. Typ een getal van 0 tot en met 4.")
