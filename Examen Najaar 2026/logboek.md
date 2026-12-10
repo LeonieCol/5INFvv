@@ -199,3 +199,117 @@ De AI controleerde de volledige code en bevestigde dat er geen fout in zit: Pyth
 
 **Antwoord van de AI:**  
 De AI legde uit dat het probleem niet wordt veroorzaakt door de functie bij punt 4, maar doordat alle vier de onderdelen nog zonder hoofdmenu achter elkaar worden uitgevoerd, waardoor de eerdere prints wegschuiven zodra de `input()` van punt 4 start. Om de code overzichtelijk te maken en te voldoen aan de examenvereisten rond modulariteit, stelde de AI voor om nu ook van Basis 1, 2 en 3 aparte functies (met docstring en parameters) te maken, en deze daarna onderaan aan te sturen via een keuzemenu.
+
+### Prompt 25 (4 december 2026)
+**Mijn prompt:**  
+*"Oké top verbeter, na heel veel moeite is het me gelukt dus als er nu iets mis is ga ik u aanvallen."*
+
+**Antwoord van de AI:**  
+De AI gaf aan dat de code nog niet was meegeplakt in het bericht en vroeg om de bijgewerkte versie met de drie nieuwe functies door te sturen om deze te controleren.
+
+### Prompt 26 (4 december 2026)
+**Mijn prompt:**  
+*"Verbeter: [volledige uitgewerkte code met de 4 functies `toon_statistieken`, `toon_rendement`, `toon_portefeuille_waarde`, `verhandel_aandelen` en het `while True`-hoofdmenu]."*
+
+**Antwoord van de AI:**  
+De AI controleerde het volledige programma en bevestigde dat alle vier de basisonderdelen en het hoofdmenu foutloos werken en voldoen aan alle examenvereisten (modulaire functies met docstrings, geen `sum()`/`min()`/`max()`, `return cash` in plaats van globale variabelen, en `while True`-invoercontroles). Als kleine afwerkingstip stelde de AI voor om bij optie 3 ook het cashsaldo (en het percentage cash) expliciet mee te printen in de verdeling, zodat het totaal zichtbaar optelt tot 100%.
+
+### Prompt 27 (4 december 2026)
+**Mijn prompt:**  
+*"Oké, bedankt voor de mooie en terechte commentaar. Ik zal mijn code van nu weer doorsturen, verbeter weer indien nodig: [volledige bijgewerkte code inclusief cashpercentage bij optie 3 en buitenste `while True`-lus met `'stop'`-optie in `verhandel_aandelen`]."*
+
+**Antwoord van de AI:**  
+De AI controleerde de vernieuwde versie en bevestigde dat deze volledig foutloos en examenwaardig is. Met name de combinatie van een buitenste `while True`-lus (om direct opnieuw te proberen bij onvoldoende cash of aandelen) en de `'stop'`-optie (zodat de gebruiker nooit vast komt te zitten) werkt uitstekend, en de toevoeging van het cashpercentage maakt de verdeling in optie 3 compleet.
+
+### Prompt 28 (4 december 2026)
+**Mijn prompt:**  
+*"Ik wil nu oefening 5 maken."*
+
+**Antwoord van de AI:**  
+De AI vroeg om eerst de exacte opgavetekst van oefening 5 uit de examenopdracht te delen, zodat deze vervolgens eerst in mensentaal en daarna met gerichte hints uitgewerkt kan worden.
+
+### Prompt 29 (4 december 2026)
+**Mijn prompt:**  
+*"Beide alsjeblieft dan kan ik al eens beginnen na te denken op de goede weg omdat ik niet meer zoveel tijd heb en ik liefst wel al klaar wil zijn."*
+
+**Antwoord van de AI:**  
+De AI gaf aan direct klaar te staan om zowel de uitleg in mensentaal als de concrete programmeerhints te geven, zodra de exacte opgavetekst van oefening 5 uit het opdrachtblad is gedeeld.
+
+### Prompt 30 (4 december 2026)
+**Mijn prompt:**  
+*"Basis (verplicht): 1 t/m 5 [waaronder 5. Een nieuwe dag toevoegen: voor elk aandeel een nieuwe slotkoers ingeven] + Uitbreiding (kies er één): volatiliteit per aandeel berekenen met math.sqrt OF met random 30 extra dagen simuleren (-3% tot +3%) en portefeuillewaarde voor en na tonen."*
+
+**Antwoord van de AI:**  
+De AI legde Basis 5 (een nieuwe koersdag toevoegen) eerst uit in gewone mensentaal en gaf daarna concrete denkhints voor een nieuwe functie `voeg_dag_toe(aandelen)`: met een `for`-lus door `aandelen` lopen, per aandeel met een `while True`-lus een positief kommagetal (`float`) inlezen en valideren (rekening houdend met punt of komma), en de nieuwe koers met `.append()` achteraan `aandelen[naam]["koersen"]` toevoegen, gevolgd door optie 5 in het hoofdmenu.
+
+### Prompt 31 (4 december 2026)
+**Mijn prompt:**  
+*"Hoe kan ik onderdeel 4 (`verhandel_aandelen`) zo aanpassen dat de gebruiker bij onvoldoende cash of te weinig aandelen meteen opnieuw kan proberen zonder terug naar het hoofdmenu te worden gestuurd, maar wel met de optie om te annuleren?"*
+
+**Antwoord van de AI:**  
+De AI stelde voor om de volledige transactie in `verhandel_aandelen` binnen een extra `while True:`-lus te plaatsen. Wanneer een aankoop of verkoop lukt, wordt die lus verlaten met `break`. Als er onvoldoende saldo of aandelen zijn, blijft de lus actief zodat de gebruiker meteen een kleiner aantal of ander aandeel kan kiezen. Daarnaast raadde de AI aan om bij de eerste vraag ook `'stop'` als optie toe te voegen (`return cash`), zodat de gebruiker nooit vast komt te zitten als hij te weinig cash heeft om nog iets te kunnen kopen.
+
+**Wat ik zelf heb aangepast:**  
+Ik heb deze structuur geïntegreerd in mijn bestaande functie `verhandel_aandelen`, de commentaarregels in mijn eigen woorden herschreven en gecontroleerd of `cash` in alle situaties (ook bij `'stop'`) correct wordt teruggegeven aan het hoofdmenu.
+
+---
+
+### Prompt 32 (4 december 2026)
+**Mijn prompt:**  
+*"Bij optie 3 (`toon_portefeuille_waarde`) tel ik het cashsaldo wel mee in de totale portefeuillewaarde, maar in het overzicht met percentages eronder staan alleen de aandelen. Hoe zorg ik dat cash daar ook bij staat zodat alles samen optelt tot 100%, en waar in mijn bestaande 3-lagige structuur voeg ik dat het best toe?"*
+
+**Antwoord van de AI:**  
+De AI wees erop dat ik onderaan in de functie `toon_portefeuille_waarde(aandelen, cash)`, vlak na de `for`-lus die alle aandelen overloopt, het percentage van het cashgeld kan berekenen met `(cash / totale_waarde) * 100` en dat op dezelfde manier met een `f-string` op 2 decimalen kan printen. Daarnaast hielp de AI met het netjes ordenen van de 3-lagige opbouw in mijn bestand (startgegevens bovenaan, losse functies met docstrings in het midden en het keuzemenu onderaan).
+
+**Wat ik zelf heb aangepast:**  
+Ik heb de berekening voor het cashpercentage toegevoegd aan `toon_portefeuille_waarde`, alle 4 mijn functies nagekeken op inspringing (indentatie) binnen de 3-lagige opbouw en een klein typfoutje in mijn kopregel (`1T/M 4` naar `1 T/M 4`) gecorrigeerd.
+
+### Prompt 33 (4 december 2026)
+**Mijn prompt:**  
+*"Eigenlijk snap ik niet wat ze willen bij 5. Je moet dus letterlijk gewoon zelf nieuwe slotkoersen als gebruiker gaan ingeven?"*
+
+**Antwoord van de AI:**  
+De AI bevestigde dat dit inderdaad letterlijk de bedoeling is: de gebruiker voert per aandeel handmatig een nieuwe slotkoers in (bijv. voor dag 7), waarna die met `.append()` achteraan de lijst `"koersen"` van elk aandeel wordt toegevoegd, zodat opties 1 t/m 4 daarna automatisch met die nieuwe dag meerekenen.
+
+### Prompt 33 (4 december 2026)
+**Mijn prompt:**  
+*"Ik wil nu beginnen aan basispunt 5: een nieuwe koersdag toevoegen waarbij de gebruiker voor elk aandeel een nieuwe slotkoers ingeeft. Ik weet dat ik met een `for`-lus door mijn dictionary `aandelen` moet lopen, maar hoe voeg ik het nieuwe getal achteraan de bestaande lijst met koersen toe?"*
+
+**Antwoord van de AI:**  
+De AI legde uit dat de koersen van elk aandeel in een gewone Python-lijst (`list`) staan onder `aandelen[naam]["koersen"]`, en dat ik daar met de lijstmethode `.append(nieuwe_koers)` eenvoudig een extra element achteraan kan toevoegen zonder de oude dagen te overschrijven.
+
+---
+
+### Prompt 34 (4 december 2026)
+**Mijn prompt:**  
+*"Bij `voeg_dag_toe(aandelen)` werkt `.isdigit()` niet voor de invoercontrole omdat een beurskoers een kommagetal is (zoals `54.80`), en sommige gebruikers typen ook een komma in plaats van een punt (`54,80`). Hoe controleer ik met enkel leerstof uit hoofdstuk 1 t/m 5 of de invoer een geldig kommagetal is zonder dat `float()` crasht?"*
+
+**Antwoord van de AI:**  
+De AI gaf als slimme oplossing met basisfuncties uit H1–H5 om eerst met `.replace(",", ".")` een eventuele komma om te zetten naar een punt, en vervolgens op een tijdelijke kopie met `.replace(".", "", 1).isdigit()` te testen of de tekst na het weglaten van maximaal één decimaal punt alleen uit cijfers bestaat, gevolgd door een controle of `float(invoer) > 0`.
+
+---
+
+### Prompt 35 (4 december 2026)
+**Mijn prompt:**  
+*"Voor mijn uitbreiding kies ik ervoor om met `random` 30 extra dagen te simuleren waarin elke koers dagelijks tussen -3% en +3% verandert. Welke functie uit de `random`-module geeft een willekeurig kommagetal tussen -0.03 en +0.03, en hoe reken ik daarmee de nieuwe koers uit?"*
+
+**Antwoord van de AI:**  
+De AI stelde voor om bovenaan mijn bestand `import random` te zetten en `random.uniform(-0.03, 0.03)` te gebruiken, omdat die functie zowel negatieve als positieve kommagetallen binnen dat bereik genereert. Voor de nieuwe koers gaf de AI de formule `vorige_koers * (1 + verandering)` binnen een dubbele `for`-lus (`for dag in range(30):` en daarbinnen `for naam in aandelen:`).
+
+---
+
+### Prompt 36 (4 december 2026)
+**Mijn prompt:**  
+*"Tijdens het testen van mijn 30-dagen-simulatie zag ik dat de nieuwe koersen in de lijst heel lange kommagetallen worden (zoals `55.8392014`). Hoe zorg ik dat die netjes op 2 decimalen worden opgeslagen en dat de totale waarde van de portefeuille voor en na de simulatie vergeleken wordt?"*
+
+**Antwoord van de AI:**  
+De AI raadde aan om de nieuwe koers voor het opslaan af te ronden met `round(nieuwe_koers, 2)` voordat ik `.append()` gebruik. Om de waarde voor en na te vergelijken legde de AI uit dat ik vóór de `range(30)`-lus een `for`-lus zet om `waarde_voor` te berekenen (startend bij `cash`), en na de simulatielus nog eens dezelfde berekening doe voor `waarde_na`, inclusief het verschil in euro en procent (`:+.2f`).
+
+---
+
+### Prompt 37 (4 december 2026)
+**Mijn prompt:**  
+*"Ik heb nu al mijn functies voor onderdelen 1 t/m 5 en de uitbreiding klaar. Hoe integreer ik optie 5 en optie 6 netjes in mijn bestaande `while True:`-keuzemenu onderaan, en moet ik bij `voeg_dag_toe(aandelen)` of `simuleer_30_dagen(aandelen, cash)` een `return` gebruiken?"*
+
+**Antwoord van de AI:**  
+De AI legde uit dat ik in het hoofdmenu gewoon `elif keuze == "5":` en `elif keuze == "6":` kan toevoegen en het bereik in de tekst kan aanpassen naar `(0-6)`. Omdat een dictionary (`aandelen`) aanpasbaar (*mutable*) is in Python en `cash` bij deze twee functies niet verandert, hoeven ze geen `return` te hebben — in tegenstelling tot `verhandel_aandelen` waar `cash` wel wijzigt.
